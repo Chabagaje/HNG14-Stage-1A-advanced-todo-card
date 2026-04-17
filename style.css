@@ -1,0 +1,179 @@
+:root {
+  --bg-dark: #0d1117;
+  --card-bg: #161b22;
+  --border-color: #30363d;
+  --text-main: #c9d1d9;
+  --text-muted: #8b949e;
+  --primary-blue: #58a6ff;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.todo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Priority Indicator (Left border) */
+.priority-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+}
+.todo-card.high .priority-indicator {
+  background: #f85149;
+}
+.todo-card.medium .priority-indicator {
+  background: #d29922;
+}
+.todo-card.low .priority-indicator {
+  background: #58a6ff;
+}
+
+/* Strikethrough for Done status */
+.todo-card.done #todo-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Badge Styling */
+.badge-row {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* Responsive Status Row */
+.todo-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 480px) {
+  .todo-status-row {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+}
+
+/* Form Styles */
+input,
+textarea,
+select {
+  width: 100%;
+  background: #0d1117;
+  border: 1px solid var(--border-color);
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.btn-save {
+  background: #3fb950;
+  color: white;
+  padding: 12px;
+  width: 100%;
+}
+.btn-edit {
+  background: var(--border-color);
+  color: white;
+  padding: 8px 16px;
+}
+.btn-delete {
+  background: rgba(248, 81, 73, 0.1);
+  color: #f85149;
+  padding: 8px 16px;
+}
+.btn-cancel {
+  background: #21262d;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#empty-state {
+  text-align: center;
+  padding: 40px;
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Collapseable text CSS*/
+/* Ensure the description container is constrained to the card width */
+.todo-collapsible {
+  max-height: 3.6em; /* Shows roughly 2 lines of text initially */
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  word-wrap: break-word; /* Crucial: forces long words to wrap */
+  overflow-wrap: break-word;
+  width: 100%;
+}
+
+/* When expanded, remove height limit */
+.todo-collapsible.expanded {
+  max-height: 1000px;
+}
+
+/* Ensure the paragraph itself doesn't overflow */
+#display-desc {
+  margin: 0;
+  line-height: 1.8;
+  max-width: 100%; /* Keeps text inside the card */
+}
+
+/* Hide the button by default; JS will show it if needed */
+.expand-btn.hidden {
+  display: none !important;
+}
